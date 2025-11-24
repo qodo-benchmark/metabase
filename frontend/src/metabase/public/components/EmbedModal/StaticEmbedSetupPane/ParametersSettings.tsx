@@ -6,6 +6,7 @@ import { t } from "ttag";
 import Select, { Option } from "metabase/common/components/Select";
 import CS from "metabase/css/core/index.css";
 import { ParameterWidget as StaticParameterWidget } from "metabase/parameters/components/ParameterWidget";
+import { getParameterIconName } from "metabase/parameters/utils/ui";
 import type {
   EmbedResourceParameter,
   EmbedResourceType,
@@ -155,7 +156,7 @@ const getIconForParameter = (parameter: EmbedResourceParameter): IconName => {
     return "string";
   }
 
-  if (parameter.type.indexOf("date/") === 0) {
+  if (parameter.type.indexOf("date") === 0) {
     return "calendar";
   }
 
