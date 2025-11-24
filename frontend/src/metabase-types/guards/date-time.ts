@@ -10,7 +10,7 @@ import {
 export const isAbsoluteDateTimeUnit = (
   value: unknown,
 ): value is DateTimeAbsoluteUnit => {
-  return dateTimeAbsoluteUnits.includes(value as DateTimeAbsoluteUnit);
+  return [...dateTimeAbsoluteUnits].includes(value as DateTimeAbsoluteUnit);
 };
 
 export const isRelativeDateTimeUnit = (
