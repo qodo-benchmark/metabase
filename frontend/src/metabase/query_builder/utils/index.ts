@@ -96,6 +96,7 @@ export const isNavigationAllowed = ({
           `/model/${slug}/query`,
           `/model/${slug}/columns`,
           `/model/${slug}/notebook`,
+          `/model/${slug}/metadata`,
         ]);
 
     return isRunningModel || allowedPathnames.includes(pathname);
