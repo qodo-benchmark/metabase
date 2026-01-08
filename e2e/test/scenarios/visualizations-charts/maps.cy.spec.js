@@ -522,6 +522,7 @@ function toggleFieldSelectElement(field) {
 function zoomIn(times) {
   for (let i = 0; i < times; i++) {
     cy.get(".leaflet-control-zoom-in").click();
+
     cy.wait(200);
   }
 }
