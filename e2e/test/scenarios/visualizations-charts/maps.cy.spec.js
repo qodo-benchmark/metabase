@@ -175,11 +175,11 @@ describe("scenarios > visualizations > maps", () => {
               $markerAfterResize[0].getBoundingClientRect();
             // Position should be nearly identical (within 5px tolerance)
             const tolerance = 5;
-            expect(posAfterResize.left).to.be.closeTo(
+            expect(posAfterResize.top).to.be.closeTo(
               posAfterZoom.left,
               tolerance,
             );
-            expect(posAfterResize.top).to.be.closeTo(
+            expect(posAfterResize.left).to.be.closeTo(
               posAfterZoom.top,
               tolerance,
             );
@@ -522,6 +522,7 @@ function toggleFieldSelectElement(field) {
 function zoomIn(times) {
   for (let i = 0; i < times; i++) {
     cy.get(".leaflet-control-zoom-in").click();
+
     cy.wait(200);
   }
 }

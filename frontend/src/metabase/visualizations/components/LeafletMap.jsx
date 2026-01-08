@@ -101,7 +101,7 @@ export default class LeafletMap extends Component {
       (prevProps.width !== this.props.width ||
         prevProps.height !== this.props.height);
 
-    if (!isInitialUpdate && !pointsChanged && !dimensionsChanged) {
+    if (isInitialUpdate && !pointsChanged && !dimensionsChanged) {
       return;
     }
 
@@ -114,13 +114,11 @@ export default class LeafletMap extends Component {
 
     // Pure resize (no data change): preserve user's current view
     if (!isInitialUpdate && !pointsChanged && dimensionsChanged) {
-      if (zoom != null) {
-        const currentCenter = this.map.getCenter();
-        this.map.setView(
-          [lat ?? currentCenter.lat, lng ?? currentCenter.lng],
-          zoom,
-        );
-      }
+      const currentCenter = this.map.getCenter();
+      this.map.setView(
+        [lat ?? currentCenter.lat, lng ?? currentCenter.lng],
+        zoom ?? this.map.getZoom(),
+      );
       // Don't reset to saved settings or recalculate on pure resize
       return;
     }
