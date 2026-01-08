@@ -29,7 +29,7 @@ export const LinkedEntityPickerModalWithConfirm = ({
   }, []);
 
   const handleConfirm = useCallback(() => {
-    if (value && getCanSelectItem(value)) {
+    if (value) {
       onConfirm(value);
     }
     onClose();

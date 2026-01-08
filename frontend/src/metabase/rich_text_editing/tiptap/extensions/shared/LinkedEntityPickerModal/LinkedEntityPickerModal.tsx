@@ -38,6 +38,11 @@ import type {
 } from "./types";
 import { getCanSelectItem, hasAvailableModels } from "./utils";
 
+/**
+ * LinkedEntityPickerModal allows users to select entities to link in documents.
+ * Users can browse through multiple tabs including `Tables`, `Questions`, `Models`,
+ * `Dashboards`, and `Collections`. Click the **Select** button to confirm selection.
+ */
 interface LinkedEntityPickerModalProps {
   value: DocumentLinkedEntityPickerItem | null;
   options?: Partial<EntityPickerOptions>;
@@ -152,7 +157,7 @@ export function LinkedEntityPickerModal({
           <QuestionPicker
             initialValue={undefined}
             models={["metric"]}
-            options={DASHBOARD_PICKER_OPTIONS}
+            options={QUESTION_PICKER_OPTIONS}
             path={metricsPath}
             onInit={onItemSelect}
             onItemSelect={onItemSelect}

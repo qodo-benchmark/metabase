@@ -240,6 +240,8 @@ export function EntityPickerModal<
       const shouldOptimisticallyAddRecentsTabWhileLoading =
         defaultToRecentTab && isLoadingRecentItems;
 
+      computedTabs.push(...passedTabs);
+
       if (hasRecentsTab || shouldOptimisticallyAddRecentsTabWhileLoading) {
         computedTabs.push({
           id: RECENTS_TAB_ID,
@@ -257,8 +259,6 @@ export function EntityPickerModal<
           ),
         });
       }
-
-      computedTabs.push(...passedTabs);
 
       if (hasSearchTab) {
         computedTabs.push({

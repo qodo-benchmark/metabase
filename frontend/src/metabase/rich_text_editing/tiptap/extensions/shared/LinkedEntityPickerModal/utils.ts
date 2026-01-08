@@ -25,8 +25,7 @@ export const getCanSelectItem = (
   ) {
     if (
       item.model === "collection" &&
-      (!item.id ||
-        item.id === PERSONAL_COLLECTIONS.id ||
+      (item.id === PERSONAL_COLLECTIONS.id ||
         item.id === ROOT_COLLECTION.id)
     ) {
       return false;
