@@ -30,7 +30,6 @@ const esmPackages = [
   "micromark.*",
   "parse-entities",
   "property-information",
-  "react-markdown",
   "rehype-external-links",
   "remark.*",
   "space-separated-tokens",

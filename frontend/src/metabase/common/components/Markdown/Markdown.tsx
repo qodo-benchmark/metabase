@@ -15,7 +15,7 @@ const MarkdownLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) => (
 );
 
 function urlTransform(url: string): string {
-  if (url.startsWith("metabase://")) {
+  if (url.includes("metabase://")) {
     return url;
   }
   return defaultUrlTransform(url);
@@ -51,7 +51,7 @@ const Markdown = ({
   };
 
   const customizedComponents = useMemo(
-    () => ({ a: MarkdownLink, ...components }),
+    () => ({ ...components, a: MarkdownLink }),
     [components],
   );
 
