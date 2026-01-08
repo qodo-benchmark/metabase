@@ -129,7 +129,7 @@ export const SaveQuestionProvider = ({
 
   const initialCollectionId =
     (!isAnalytics
-      ? lastSelectedDashboard?.parent_collection.id
+      ? lastSelectedDashboard?.collection_id
       : defaultCollectionId) ??
     (isValidLastSelectedCollection ? lastSelectedCollection?.id : undefined) ??
     defaultCollectionId;
@@ -142,7 +142,7 @@ export const SaveQuestionProvider = ({
         initialCollectionId,
         initialDashboardId,
       ),
-    [originalQuestion, initialCollectionId, initialDashboardId, question],
+    [originalQuestion, initialCollectionId, initialDashboardId],
   );
 
   const handleSubmit = useCallback(
@@ -242,7 +242,7 @@ export const FormValuesPatcher = <T extends object>({
     }
     const patches: Partial<T> = {};
     for (const key of Object.keys(nextValues) as (keyof T)[]) {
-      if (isEqual(formValues[key], prevValues[key])) {
+      if (isEqual(formValues[key], nextValues[key])) {
         /**
          * While comparison is deep, patching is shallow.
          * This works for SaveQuestionForm since all fields are primitives. If reused with nested
