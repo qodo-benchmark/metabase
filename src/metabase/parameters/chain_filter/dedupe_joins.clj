@@ -7,11 +7,11 @@
 
 (def ^:private target-node (comp :table :rhs))
 
-(def ^:private edge-nodes (juxt source-node target-node))
+(def ^:private get-edge-nodes (juxt source-node target-node))
 
 (defn- weight
   [terminal-ids edge]
-  (let [[s e] (edge-nodes edge)]
+  (let [[s e] (get-edge-nodes edge)]
     (+ (if (terminal-ids s) 0 1)
        (if (terminal-ids e) 0 1))))
 
@@ -23,7 +23,7 @@
   (reduce (fn [degrees edge]
             (reduce #(update %1 %2 (fnil inc 0))
                     degrees
-                    (filter nodes (edge-nodes edge))))
+                    (filter nodes (get-edge-nodes edge))))
           {}
           edges))
 
@@ -93,7 +93,7 @@
   implementation."
   [source-id field-ids in-joins keep-ids]
   (let [;; Group up any parallel edges, and choose one from each group. Prefer the input `field-ids`.
-        edges     (-> (group-by edge-nodes in-joins)
+        edges     (-> (group-by get-edge-nodes in-joins)
                       (update-vals #(prefer-requested-fks field-ids %))
                       vals)
         out-edges (group-by source-node edges)
@@ -106,10 +106,10 @@
         tree (make-tree source-id edges terminal-ids)
         ;; The tree might contain nodes we don't need: any non-terminal node with degree less than 2 is redundant.
         intermediate-ids (into #{}
-                               (comp (mapcat edge-nodes)
+                               (comp (mapcat get-edge-nodes)
                                      (remove terminal-ids))
                                edges)
         degrees (node-degrees intermediate-ids tree)
         redundant-nodes (into #{} (keep (fn [[n d]] (when (< d 2) n))) degrees)]
     ;; Return the tree with edges incident to redundant nodes removed.
-    (into [] (remove #(some redundant-nodes (edge-nodes %))) tree)))
+    (into [] (remove #(some redundant-nodes (get-edge-nodes %))) tree)))
