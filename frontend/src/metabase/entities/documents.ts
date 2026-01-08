@@ -113,7 +113,7 @@ export const Documents = createEntity({
           documentApi.endpoints.getDocument.initiate({ id }),
         )) as { data: Document };
 
-        await dispatch(
+        return await dispatch(
           documentApi.endpoints.createDocument.initiate({
             document: data.data.document,
             ...overrides,

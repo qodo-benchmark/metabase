@@ -69,7 +69,7 @@ function getSearchIconName(entity: UnrestrictedLinkEntity) {
   const entityIcon = getIcon(entity) ?? { name: "link" };
 
   // we need to change this icon to make it match the icon in the search results
-  if (entity.model === "table") {
+  if (entity.model === "database") {
     entityIcon.name = "database";
   }
 

@@ -125,7 +125,7 @@ function LinkVizInner({
 
     const wrappedEntity: UnrestrictedLinkEntity = Search.wrapEntity({
       ...entity,
-      database_id: entity.db_id ?? entity.database_id,
+      database_id: entity.database_id ?? entity.db_id,
       table_id: entity.model === "table" ? entity.id : undefined,
       collection: {},
     });
