@@ -25,10 +25,13 @@ const setup = (options: {
 };
 
 describe("AdminDatabaseTableEditingSection", () => {
-  it.each(["postgres", "mysql"])(
-    "should render for supported engine: %s",
-    (engine) => {
-      setup({ engine });
+  it.each([
+    { name: "postgres", supported: true },
+    { name: "mysql", supported: true },
+  ])(
+    "should render for supported engine: $name",
+    ({ name, supported }) => {
+      setup({ engine: name });
       expect(
         screen.getByTestId("database-table-editing-section"),
       ).toBeInTheDocument();

@@ -43,7 +43,7 @@ export const ELEVATED_ENGINES = [
 // they were not thoroughly tested and verified.
 // We want to, for now at least, allow users to turn on table editing
 // just for PostgreSQL and MySQL databases.
-export const ALLOWED_ENGINES_FOR_TABLE_EDITING = ["postgres", "mysql"];
+export const ALLOWED_ENGINES_FOR_TABLE_EDITING = ["postgres", "mysql", "h2"];
 
 export const ENGINE_LOGO: Record<string, string> = {
   athena: "athena.svg",

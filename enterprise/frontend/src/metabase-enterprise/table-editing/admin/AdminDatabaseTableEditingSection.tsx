@@ -54,16 +54,16 @@ export function AdminDatabaseTableEditingSection({
     try {
       setError(null);
 
+      await updateDatabase({
+        id: database.id,
+        settings: { [DATABASE_TABLE_EDITING_SETTING]: enabled },
+      });
+
       trackSimpleEvent({
         event: "edit_data_settings_toggled",
         event_detail: enabled ? "on" : "off",
         target_id: database.id,
         triggered_from: "admin-settings-databases",
-      });
-
-      await updateDatabase({
-        id: database.id,
-        settings: { [DATABASE_TABLE_EDITING_SETTING]: enabled },
       });
     } catch (err) {
       setError(getResponseErrorMessageReason(err) || t`An error occurred`);
@@ -72,7 +72,6 @@ export function AdminDatabaseTableEditingSection({
 
   // Only Postgres and MySQL support table data editing
   const allowedToEnableTableEditing =
-    database.engine &&
     ALLOWED_ENGINES_FOR_TABLE_EDITING.includes(database.engine);
 
   const dataEditingSetting =
