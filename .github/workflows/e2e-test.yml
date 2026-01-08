@@ -83,10 +83,10 @@ jobs:
           extract-path: "target/uberjar"
           output-name: "metabase.jar"
 
-      - name: Prepare front-end environment
-        uses: ./.github/actions/prepare-frontend
       - name: Prepare back-end environment
         uses: ./.github/actions/prepare-backend
+      - name: Prepare front-end environment
+        uses: ./.github/actions/prepare-frontend
 
       - name: Prepare Cypress environment
         id: cypress-prep

@@ -171,7 +171,7 @@ const defaultConfig = {
 
 const mainConfig = {
   ...defaultConfig,
-  numTestsKeptInMemory: process.env["CI"] ? 1 : 50,
+  numTestsKeptInMemory: isCI ? 1 : 50,
   reporter: "cypress-multi-reporters",
   reporterOptions: {
     configFile: false,

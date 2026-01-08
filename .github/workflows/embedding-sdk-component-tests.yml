@@ -7,7 +7,7 @@ env:
   DISPLAY: "" # https://github.com/cypress-io/cypress/issues/4034
   TERM: xterm
   TZ: US/Pacific # to make Node match the instance tz
-  MB_EDITION: "ee"
+  MB_EDITION: ee
 
 jobs:
   sdk-component-tests:
