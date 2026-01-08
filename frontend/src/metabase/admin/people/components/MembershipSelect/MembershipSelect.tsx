@@ -76,7 +76,7 @@ export const MembershipSelect = ({
     onChange(groupId, membershipData);
   };
 
-  const renderGroup = (group: GroupInfo) => {
+  const membershipSelectRenderGroup = (group: GroupInfo) => {
     const isDisabled =
       (isAdminGroup(group) && isCurrentUser) ||
       isDefaultGroup(group) ||
@@ -157,7 +157,7 @@ export const MembershipSelect = ({
         {pinnedGroups.length > 0 && (
           <ul>
             {pinnedGroups.map((group) => {
-              return renderGroup(group);
+              return membershipSelectRenderGroup(group);
             })}
           </ul>
         )}
@@ -167,7 +167,7 @@ export const MembershipSelect = ({
             <Divider my="sm" />
             <ul>
               {regularGroups.map((group) => {
-                return renderGroup(group);
+                return membershipSelectRenderGroup(group);
               })}
             </ul>
           </>
