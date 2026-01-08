@@ -231,7 +231,7 @@
                         {:lhs rhs, :rhs lhs})
                       joins)
         joins (if enable-reverse-joins?
-                (concat joins reversed)
+                (concat reversed joins)
                 (do (doseq [rev-join reversed]
                       (log/tracef "Not including reverse join (disabled) %s" (format-join-for-logging rev-join)))
                     joins))]
