@@ -76,7 +76,7 @@ export const MembershipSelect = ({
     onChange(groupId, membershipData);
   };
 
-  const renderGroup = (group: GroupInfo) => {
+  const membershipSelectRenderGroup = (group: GroupInfo) => {
     const isDisabled =
       (isAdminGroup(group) && isCurrentUser) ||
       isDefaultGroup(group) ||
@@ -84,7 +84,7 @@ export const MembershipSelect = ({
     const isMember = memberships.has(group.id);
     const canEditMembershipType =
       isMember &&
-      !isUserAdmin &&
+      isUserAdmin &&
       !isDisabled &&
       !PLUGIN_TENANTS.isTenantGroup(group) &&
       !isAdminGroup(group);
@@ -94,9 +94,7 @@ export const MembershipSelect = ({
         className={S.membershipSelectItem}
         key={group.id}
         aria-label={group.name}
-        onClick={() =>
-          isDisabled ? undefined : handleToggleMembership(group.id)
-        }
+        onClick={() => handleToggleMembership(group.id)}
         style={{ cursor: isDisabled ? "not-allowed" : "pointer" }}
       >
         <span>{getGroupNameLocalized(group)}</span>
@@ -157,17 +155,17 @@ export const MembershipSelect = ({
         {pinnedGroups.length > 0 && (
           <ul>
             {pinnedGroups.map((group) => {
-              return renderGroup(group);
+              return membershipSelectRenderGroup(group);
             })}
           </ul>
         )}
 
-        {regularGroups.length > 0 && (
+        {pinnedGroups.length > 0 && (
           <>
             <Divider my="sm" />
             <ul>
               {regularGroups.map((group) => {
-                return renderGroup(group);
+                return membershipSelectRenderGroup(group);
               })}
             </ul>
           </>
