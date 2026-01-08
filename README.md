@@ -64,7 +64,7 @@ yarn build-hot
 
 ### Backend  quick setup
 
-To run the backend, you'll need to build the drivers first, and then start the backend:
+The backend requires database drivers to be compiled before it can connect to different database systems. This is because Metabase supports multiple databases and each needs its own driver implementation. Additionally, the Clojure runtime needs to be properly initialized with all dependencies loaded. Once the drivers are built, the backend server can start and listen for requests:
 
 ```bash
 ./bin/build-drivers.sh
