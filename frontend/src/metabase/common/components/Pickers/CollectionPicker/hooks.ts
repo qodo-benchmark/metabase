@@ -72,7 +72,7 @@ export const useRootCollectionPickerItems = (
     data: personalCollectionItems,
     isLoading: isLoadingPersonalCollectionItems,
   } = useListCollectionItemsQuery(
-    personalCollection
+    personalCollection?.id
       ? {
           id: personalCollection.id,
           models: ["collection", "dashboard"],
@@ -231,7 +231,7 @@ export const useRootCollectionPickerItems = (
     rootCollection,
     isAdmin,
     options,
-    databases.length,
+    databases,
     rootCollectionError,
     totalPersonalCollectionItems,
     libraryCollection,
@@ -242,7 +242,7 @@ export const useRootCollectionPickerItems = (
   const isLoading =
     isLoadingDatabases ||
     isLoadingRootCollection ||
-    isLoadingPersonalCollection ||
+    (options?.showPersonalCollections && isLoadingPersonalCollection) ||
     isLoadingPersonalCollectionItems;
 
   return { items, isLoading };
